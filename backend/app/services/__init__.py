@@ -20,6 +20,11 @@ from app.services.drone_survey import DroneSurveyService
 from app.services.satellite_insar import SatelliteInsarService
 from app.services.public_education import PublicEducationService
 from app.services.duty_schedule import DutyScheduleService
+from app.services.measure_point import MeasurePointService
+from app.services.replacement_batch import ReplacementBatchService
+from app.services.swap_handover import SwapHandoverService
+
+replacement_batch_service = ReplacementBatchService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "hazard_point": HazardPointService(),
@@ -40,6 +45,15 @@ SERVICES: dict[str, BaseModuleService] = {
     "satellite_insar": SatelliteInsarService(),
     "public_education": PublicEducationService(),
     "duty_schedule": DutyScheduleService(),
+    # 换机批次工作台及其受理表、测点档案
+    "measure_point": MeasurePointService(),
+    "replacement_batch": replacement_batch_service,
+    "swap_handover": SwapHandoverService(),
+    # 模块 key 别名：同一套批次数据，兼容不同入口命名
+    "device_swap": replacement_batch_service,
+    "swap_batch": replacement_batch_service,
+    "device_handover": replacement_batch_service,
+    "replacement": replacement_batch_service,
 }
 
 

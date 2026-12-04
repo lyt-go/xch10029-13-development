@@ -15,6 +15,24 @@
       </div>
     </header>
 
+    <DisplacementSwapPanel v-if="meta.key === 'displacement_data'" />
+    <div v-else-if="meta.key === 'monitor_device'" class="swap-entry-banner" data-testid="device-swap-entry">
+      <span>
+        监测设备已支持<b>按换机批次整组/批量移交</b>，办理后自动生成「测点换机受理表」，
+        位移监测按受理表判定读数归属并分账。
+      </span>
+      <RouterLink class="btn primary" to="/replacement" data-testid="goto-replacement">进入换机批次工作台</RouterLink>
+    </div>
+    <div v-else-if="meta.key === 'swap_handover'" class="swap-entry-banner" data-testid="form-sheet-entry">
+      <span>
+        本表由「换机批次工作台」确认切换后自动落账；可在工作台查看正式受理表、
+        冲突裁决结果与读数归属分账。
+      </span>
+      <RouterLink class="btn primary" to="/replacement?tab=forms" data-testid="goto-replacement-forms">
+        打开换机批次工作台·受理表
+      </RouterLink>
+    </div>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -104,6 +122,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import DisplacementSwapPanel from '@/views/DisplacementSwapPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -192,3 +211,22 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.swap-entry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid #1f6feb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.swap-entry-banner .btn { text-decoration: none; white-space: nowrap; }
+</style>

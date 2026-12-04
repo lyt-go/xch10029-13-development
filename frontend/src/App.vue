@@ -23,7 +23,9 @@
 const navItems = [
   { label: "隐患点登记", path: "/hazard_point" },
   { label: "监测设备", path: "/monitor_device" },
+  { label: "换机批次工作台", path: "/replacement" },
   { label: "位移监测", path: "/displacement_data" },
+  { label: "测点换机受理表", path: "/swap_handover" },
   { label: "降雨记录", path: "/rainfall_record" },
   { label: "巡查路线", path: "/patrol_route" },
   { label: "现场检查", path: "/site_inspect" },

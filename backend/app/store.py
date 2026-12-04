@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+from typing import Any
 
 from app.seed import SEED_ROWS
 
@@ -54,6 +55,29 @@ class Store:
 
     def module_names(self):
         return sorted(SEED_ROWS)
+
+    def persist_many(self, updates: dict[str, list[dict[str, Any]]]) -> None:
+        """单个事务内把多个模块的整表快照写回。
+
+        换机批次一次办理会同时改动批次、受理表、设备档案和位移入账，
+        必须跨模块同提交，避免只落了批次却没更新设备/受理表。
+        """
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            for module in updates:
+                exists = db.execute(
+                    "SELECT 1 FROM modules WHERE name=?", (module,)
+                ).fetchone()
+                if not exists:
+                    db.execute(
+                        "INSERT INTO modules (name, records) VALUES (?, '[]')",
+                        (module,),
+                    )
+            for module, rows in updates.items():
+                db.execute(
+                    "UPDATE modules SET records=? WHERE name=?",
+                    (json.dumps(rows, ensure_ascii=False), module),
+                )
 
     def rows(self, module):
         active = self.active.get()

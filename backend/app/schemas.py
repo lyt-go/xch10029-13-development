@@ -29,3 +29,7 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 换机批次确认切换时的实际生效时间与指定行（通用动作入口也能走完整裁决）
+    effective_time: str | None = None
+    line_ids: list[Any] | None = None
+    reason: str | None = None
